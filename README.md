@@ -38,3 +38,10 @@ user input. Similarly, `mime_to_target("text/plain")` raises
 `UnknownMimeError`: we do not guess a charset, because guessing wrong is
 worse than telling the caller to be explicit. Normalise your input before
 calling if you accept loose forms.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
